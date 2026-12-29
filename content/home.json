@@ -1,0 +1,145 @@
+{
+  "title": "Remove AI Label — Strip AI Labels & Metadata in Your Browser",
+  "description": "Remove AI label metadata from photos and videos in your browser — C2PA, EXIF and XMP fields stripped, file never uploaded. Free to try, no account needed.",
+  "h1": "Remove AI Label",
+  "heroText": "Drop a photo or video below and Remove AI Label reads the file, strips the AI provenance metadata inside it, and hands you a clean copy to download. Everything runs in your browser: the file never leaves your device, and no account is needed — the first 3 files each day are free.",
+  "ctas": [
+    {
+      "label": "Clean a file now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool-support",
+      "title": "What gets stripped",
+      "body": "The \"Made with AI\" flag platforms display is decided from provenance data embedded in the file. This tool removes that data at the source, in both photos and videos.",
+      "items": [
+        {
+          "title": "C2PA and content credentials",
+          "body": "The Coalition for Content Provenance stores an AI declaration in c2pa metadata, wrapped in JUMBF boxes. Generators from Adobe, OpenAI and others write these content credentials, and this tool takes the whole block out."
+        },
+        {
+          "title": "XMP and IPTC tags",
+          "body": "Editing apps and cameras also note AI involvement in xmp metadata and IPTC fields. Those declarations go with the rest, so an exported file carries no machine-readable AI note."
+        },
+        {
+          "title": "EXIF camera data",
+          "body": "exif metadata records the device, timestamps and sometimes location. It is stripped too, which also removes personal details you may not want a marketplace or a client to see."
+        },
+        {
+          "title": "Image and video metadata",
+          "body": "The same pass covers image metadata and video metadata, so a clip exported by an AI video tool loses its provenance block the same way a photo does."
+        },
+        {
+          "title": "What you see before you download",
+          "body": "The tool lists the fields it found and removed, so you can confirm the cleanup on your own file rather than take it on faith. Need more than the free daily files? The [Pro plan](/pricing/) adds batch export and a per-file report."
+        }
+      ]
+    },
+    {
+      "id": "limitations",
+      "title": "What metadata removal cannot do",
+      "body": "Stripping a file only changes the file. It cannot reach labels a platform has already applied, or marks stored in the pixels themselves.",
+      "items": [
+        {
+          "title": "Labels already applied",
+          "body": "If Instagram or Facebook tagged a post, the facebook ai label lives on their servers, not in your file. Deleting and re-uploading a cleaned file does not edit that post; only a fresh upload after cleaning avoids the flag. Wrong file type or odd result? [Tell us](/contact/)."
+        },
+        {
+          "title": "Pixel-level watermarks",
+          "body": "SynthID, Google's invisible watermark, is embedded in the image data itself and survives metadata stripping. A file watermarked this way still tests as AI-generated after cleanup."
+        },
+        {
+          "title": "No tracking on this site",
+          "body": "The site itself sets no advertising or analytics cookies — the [cookie notice](/cookies/) lists the only cookies present, and the [privacy policy](/privacy/) covers what happens to your files."
+        }
+      ]
+    },
+    {
+      "id": "closing",
+      "title": "Ready when your file is",
+      "body": "Your next clean export is one drop away."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Will removing the metadata change how my photo or video looks?",
+      "answer": "No. Only the metadata blocks are rewritten; the pixels are untouched, so the cleaned file is visually identical to the original and stays at its original quality."
+    },
+    {
+      "question": "I already posted a photo and the platform tagged it. Can I fix that post?",
+      "answer": "Not with a file tool. A label on a published post is stored by the platform, and no edit to your local file changes it. Clean the file first, then upload it as a new post."
+    },
+    {
+      "question": "What happens after the 3 free files for today are used up?",
+      "answer": "The next cleanup offers the paid options: a monthly subscription for heavy use, or a one-time pass if you just have a batch this week. Files you already cleaned stay yours, with no watermark added."
+    },
+    {
+      "question": "Who runs this site?",
+      "answer": "It is an independent site run by its owner, with no affiliation to any AI generator or social platform. The [terms of service](/terms/) set out the rules of use."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#app",
+        "name": "Remove AI Label",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "description": "Browser tool that strips AI provenance metadata (C2PA, XMP, EXIF, IPTC) from photos and videos without uploading them.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD",
+          "description": "3 files per day free"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will removing the metadata change how my photo or video looks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only the metadata blocks are rewritten; the pixels are untouched, so the cleaned file is visually identical to the original and stays at its original quality."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "I already posted a photo and the platform tagged it. Can I fix that post?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Not with a file tool. A label on a published post is stored by the platform, and no edit to your local file changes it. Clean the file first, then upload it as a new post."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What happens after the 3 free files for today are used up?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The next cleanup offers the paid options: a monthly subscription for heavy use, or a one-time pass if you just have a batch this week. Files you already cleaned stay yours, with no watermark added."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Who runs this site?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It is an independent site run by its owner, with no affiliation to any AI generator or social platform. The terms of service set out the rules of use."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

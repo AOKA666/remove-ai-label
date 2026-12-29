@@ -1,0 +1,28 @@
+{
+  "title": "Remove AI Label Privacy Policy",
+  "description": "What this site handles: files processed on your device and never uploaded, account email at sign-in, and payment details held by the payment provider.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy covers everything the site touches: your files, your account email, and your payment.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "files",
+      "title": "Your files",
+      "body": "Files you drop into the tool are processed entirely in your browser and are never uploaded to a server. When you close the page, they are gone; the site keeps no copy."
+    },
+    {
+      "id": "account-and-payments",
+      "title": "Account email and payments",
+      "body": "If you sign in, the site stores your email address to manage your plan, receipts and notices, for as long as your account is open; ask for deletion and it is deleted. Payment details are collected by the hosted payment provider at checkout and are never held by this site."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and contact",
+      "body": "You can ask what data is held about you, have it corrected, or have it deleted, by writing through the form on the [contact page](/contact/). The site's processor for account data is its sign-in provider; the processor for payments is its payment provider."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

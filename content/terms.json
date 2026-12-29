@@ -1,0 +1,33 @@
+{
+  "title": "Remove AI Label Terms of Service",
+  "description": "The rules for using this site: acceptable use, the warranty boundary on results, liability limits, termination, and the site's independence.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of the site and its tool.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "acceptable-use",
+      "title": "Using the tool",
+      "body": "Clean files you have the right to modify. Do not use the tool to misrepresent material you do not own, to break the law, or to interfere with the site or its payment and sign-in systems."
+    },
+    {
+      "id": "warranty",
+      "title": "No guarantee of results",
+      "body": "The tool is provided as is. It removes provenance metadata from the files you give it and reports what it removed, but it makes no promise about how any platform will label or treat a file afterwards, and it cannot remove marks stored in image pixels."
+    },
+    {
+      "id": "liability-termination",
+      "title": "Liability and termination",
+      "body": "To the extent the law allows, the site is not liable for indirect or consequential loss arising from use of the tool. The owner may suspend access for breach of these terms, and you may stop using the site at any time."
+    },
+    {
+      "id": "independence",
+      "title": "Independence",
+      "body": "This site is independent and is not affiliated with, endorsed by, or sponsored by Instagram, Facebook, Google, any AI generator, or any standards body it names."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Remove AI Label Cookie Notice",
+  "description": "This site sets no advertising or tracking cookies — only the cookies sign-in and checkout need, plus the local count of your daily free files.",
+  "h1": "Cookie Notice",
+  "heroText": "What this site stores in your browser, and how to change it.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "cookies-set",
+      "title": "Cookies on this site",
+      "body": "There are no advertising or tracking cookies. The only cookies present are the ones sign-in and checkout need to work, plus the local record of how many free files you have cleaned today."
+    },
+    {
+      "id": "withdrawal",
+      "title": "Changing your mind",
+      "body": "Consent is not required for these cookies, and you can withdraw it by clearing this site's cookies in your browser settings. Clearing them also resets your daily file count."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}
