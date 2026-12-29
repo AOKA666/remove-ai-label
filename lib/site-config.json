@@ -47,8 +47,8 @@
   {
     "path": "/privacy/",
     "contentKey": "privacy",
-    "title": "Remove AI Label Privacy Policy",
-    "description": "What this site handles: files processed on your device and never uploaded, account email at sign-in, and payment details held by the payment provider.",
+    "title": "Privacy Policy — Remove AI Label",
+    "description": "Privacy Policy for Remove AI Label: data practices, commitments, and how to reach the operator.",
     "index": false,
     "canonical": "/privacy/",
     "navLabel": "Privacy",
@@ -159,8 +159,8 @@
   {
     "path": "/cookies/",
     "contentKey": "cookies",
-    "title": "Remove AI Label Cookie Notice",
-    "description": "This site sets no advertising or tracking cookies — only the cookies sign-in and checkout need, plus the local count of your daily free files.",
+    "title": "Cookie Policy — Remove AI Label",
+    "description": "Cookie Policy for Remove AI Label: data practices, commitments, and how to reach the operator.",
     "index": false,
     "canonical": "/cookies/",
     "navLabel": "Remove AI Label Cookie Notice",

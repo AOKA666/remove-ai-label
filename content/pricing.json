@@ -10,12 +10,9 @@
       "primary": false
     },
     {
-      "label": "Get Pro",
+      "label": "See the plans",
       "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "primary": true
     }
   ],
   "sections": [
