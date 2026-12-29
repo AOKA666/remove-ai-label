@@ -8,21 +8,26 @@ export function LegalDoc({
   content,
   config,
   children,
+  mid,
 }: {
   content: PageContent;
   config: SiteConfig;
   children?: ReactNode;
+  mid?: ReactNode;
 }): ReactNode {
   return (
     <>
       <a className="ss-skip" href="#main">Skip to content</a>
       <SiteHeader config={config} />
       <main id="main" className="legal-main">
-        <div className="legal-col">
-          <p className="legal-eyebrow">Remove AI Label</p>
+        <header className="ss-section ss-lines legal-head">
+          <div className="ss-container">
           <h1>{content.h1}</h1>
           {content.heroText ? <p className="legal-lede"><Inline text={content.heroText} /></p> : null}
           {children}
+          </div>
+        </header>
+        {mid}
           {content.sections.map((s) => (
             <Section key={s.id} id={s.id} title={s.title}>
               {s.body ? (
@@ -95,7 +100,6 @@ export function LegalDoc({
               </a>
             </p>
           ) : null}
-        </div>
       </main>
       <SiteFooter config={config} />
     </>
