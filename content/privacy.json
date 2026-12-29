@@ -1,28 +1,45 @@
 {
-  "title": "Remove AI Label Privacy Policy",
-  "description": "What this site handles: files processed on your device and never uploaded, account email at sign-in, and payment details held by the payment provider.",
+  "title": "Privacy Policy — Remove AI Label",
+  "description": "Privacy Policy for Remove AI Label: data practices, commitments, and how to reach the operator.",
   "h1": "Privacy Policy",
-  "heroText": "This policy covers everything the site touches: your files, your account email, and your payment.",
+  "heroText": "This page states the privacy policy for Remove AI Label. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "files",
-      "title": "Your files",
-      "body": "Files you drop into the tool are processed entirely in your browser and are never uploaded to a server. When you close the page, they are gone; the site keeps no copy."
+      "id": "data-categories",
+      "title": "Data Categories",
+      "body": "This site processes the following categories of data: What a visitor gives the tool (files, text, settings) (source: the visitor; purpose: to do the job the visitor asked for; retention: only for the request; not kept after it unless the visitor saves it; processor: the visitor's own browser; legal basis: contract); Account email (source: the visitor, at sign-in; purpose: sign-in, purchases and the receipts and notices that go with them; retention: while the account is open, then deleted on request; processor: the site's sign-in provider; legal basis: contract); Payment details (source: the visitor, at checkout; purpose: to take payment; retention: held by the payment provider, never by this site; processor: the hosted payment provider; legal basis: contract). No personal data beyond what is listed here is collected. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "account-and-payments",
-      "title": "Account email and payments",
-      "body": "If you sign in, the site stores your email address to manage your plan, receipts and notices, for as long as your account is open; ask for deletion and it is deleted. Payment details are collected by the hosted payment provider at checkout and are never held by this site."
+      "id": "processors",
+      "title": "Processors",
+      "body": "Who processes this data: the visitor's own browser handles What a visitor gives the tool (files, text, settings); the site's sign-in provider handles Account email; the hosted payment provider handles Payment details. No other party receives it."
     },
     {
-      "id": "your-rights",
-      "title": "Your rights and contact",
-      "body": "You can ask what data is held about you, have it corrected, or have it deleted, by writing through the form on the [contact page](/contact/). The site's processor for account data is its sign-in provider; the processor for payments is its payment provider."
+      "id": "retention",
+      "title": "Retention",
+      "body": "How long each kind of data is kept: What a visitor gives the tool (files, text, settings): only for the request; not kept after it unless the visitor saves it; Account email: while the account is open, then deleted on request; Payment details: held by the payment provider, never by this site. When that period ends, the data is deleted."
+    },
+    {
+      "id": "rights-contact",
+      "title": "Rights/Contact",
+      "body": "You may ask what data relates to you, request corrections, or request deletion. Use the contact options available on this site; the operator responds within a reasonable time."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage"
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "dateModified": "2026-12-29"
   }
 }

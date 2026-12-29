@@ -21,6 +21,9 @@
 // observable.
 const cspManifestCache = new WeakMap();
 
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
 // adds that host to the header's connect-src or script-src; the measurement
@@ -202,6 +205,16 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const requestPath = new URL(request.url).pathname;
+    if (requestPath.startsWith("/api/") || requestPath === "/api") {
+      const relay = await handleShipsiteRelay(request, env);
+      if (relay) return relay;
+      const auth = await handleShipsiteAuth(request, env);
+      if (auth) return auth;
+      const apiResponse = await handleApi(request, env);
+      if (apiResponse) return apiResponse;
+      return apiJson({ error: "not_found" }, 404);
+    }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
@@ -247,3 +260,144 @@ export default {
     return new Response(response.body, { status, statusText: status === response.status ? response.statusText : "Permanent Redirect", headers });
   },
 };
+
+// ===== Site API (backend contract: .shipsite/plan/backend-contract.md) =====
+
+function apiJson(body, status = 200, extra = {}) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      "x-content-type-options": "nosniff",
+      ...extra,
+    },
+  });
+}
+
+function readCookie(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(/;\s*/)) {
+    const eq = part.indexOf("=");
+    if (eq > 0 && part.slice(0, eq) === name) return decodeURIComponent(part.slice(eq + 1));
+  }
+  return null;
+}
+
+const FREE_LIMITS = { files_per_day: 3, files_per_month: null, batch_zip: false, removal_report: false, camera_rewrite: false };
+
+function paymentConnected(env) {
+  return Boolean(env.PAYMENT_MERCHANT_ID && env.PAYMENT_PRIVATE_KEY);
+}
+
+async function handleApi(request, env, ctx) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+  const method = request.method;
+
+  // --- Auth fallbacks (the bridge owns these routes when its secrets are bound) ---
+  if (path === "/api/auth/config") {
+    return apiJson({ configured: false, method: "google" });
+  }
+  if (path === "/api/auth/google/start") {
+    return apiJson({ error: "sign_in_not_configured" }, 503);
+  }
+  if (path === "/api/auth/google/callback") {
+    return apiJson({ error: "sign_in_not_configured" }, 400);
+  }
+  if (path === "/api/auth/me") {
+    const token = readCookie(request, "shipsite_session");
+    if (token && env.DB) {
+      try {
+        const row = await env.DB.prepare("SELECT email, expires_at FROM sessions WHERE id = ?").bind(token).first();
+        if (row && row.expires_at > Date.now()) {
+          return apiJson({ signed_in: true, email: row.email, tier: "free", limits: FREE_LIMITS });
+        }
+      } catch {}
+    }
+    return apiJson({ signed_in: false, tier: "free", limits: FREE_LIMITS });
+  }
+  if (path === "/api/auth/logout" && method === "POST") {
+    return apiJson({ ok: true }, 200, {
+      "Set-Cookie": "shipsite_session=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax",
+    });
+  }
+
+  // --- Payments: sales are paused for this site; routes answer honestly ---
+  if (path === "/api/pay/plan") {
+    return apiJson({
+      tier: "free",
+      limits: FREE_LIMITS,
+      payment_connected: paymentConnected(env),
+      sales_paused: true,
+    });
+  }
+  if (path === "/api/pay/checkout") {
+    return apiJson({ error: "payment_not_connected" }, 503);
+  }
+  if (path === "/api/pay/portal") {
+    return apiJson({ error: "payment_not_connected" }, 503);
+  }
+  if (path === "/api/pay/return") {
+    const orderId = url.searchParams.get("order") || url.searchParams.get("order_id");
+    if (!orderId || !env.DB) return apiJson({ error: "invalid_order" }, 400);
+    try {
+      const order = await env.DB.prepare("SELECT id, status, plan_id FROM pay_orders WHERE id = ?").bind(orderId).first();
+      if (!order || order.status !== "paid") return apiJson({ error: "invalid_order" }, 400);
+      return apiJson({ ok: true, order: order.id, plan: order.plan_id });
+    } catch {
+      return apiJson({ error: "invalid_order" }, 400);
+    }
+  }
+  if (path === "/api/pay/webhook" && method === "POST") {
+    // No payment provider keys are bound and sales are paused: nothing can be verified,
+    // so nothing is granted. 400 keeps the contract's invalid_signature path.
+    return apiJson({ error: "invalid_signature" }, 400);
+  }
+
+  // --- Contact form ---
+  if (path === "/api/_site/contact" && method === "POST") {
+    if (!env.DB) return apiJson({ error: "storage_unavailable" }, 503);
+    let body;
+    try { body = await request.json(); } catch { return apiJson({ error: "invalid_body" }, 400); }
+    const email = typeof body.email === "string" ? body.email.trim() : "";
+    const message = typeof body.message === "string" ? body.message.trim() : "";
+    const name = typeof body.name === "string" ? body.name.trim().slice(0, 120) : null;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return apiJson({ error: "invalid_email" }, 400);
+    if (message.length < 2 || message.length > 5000) return apiJson({ error: "invalid_message" }, 400);
+    const ip = request.headers.get("cf-connecting-ip") || "unknown";
+    const dayAgo = Date.now() - 24 * 60 * 60 * 1000;
+    try {
+      const recent = await env.DB.prepare(
+        "SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE (email = ?1 OR ip = ?2) AND created_at > ?3"
+      ).bind(email, ip, new Date(dayAgo).toISOString()).first();
+      if (recent && recent.n >= 5) return apiJson({ error: "rate_limited" }, 429);
+      await env.DB.prepare(
+        "INSERT INTO shipsite_contact_messages (email, name, message, ip, created_at) VALUES (?, ?, ?, ?, ?)"
+      ).bind(email, name, message, ip, new Date().toISOString()).run();
+      return apiJson({ ok: true, stored: true });
+    } catch {
+      return apiJson({ error: "storage_failed" }, 503);
+    }
+  }
+
+  // --- First-party events (the kit's aggregate POST) ---
+  if (path === "/api/_site/events" && method === "POST") {
+    if (!env.DB) return apiJson({ ok: true });
+    let body;
+    try { body = await request.json(); } catch { return apiJson({ ok: true }); }
+    try {
+      await env.DB.prepare(
+        "INSERT INTO shipsite_events (name, path, props, created_at) VALUES (?, ?, ?, ?)"
+      ).bind(
+        String(body.name || "").slice(0, 80),
+        String(body.path || "").slice(0, 300),
+        JSON.stringify(body.props || {}).slice(0, 4000),
+        Date.now()
+      ).run();
+    } catch {}
+    return apiJson({ ok: true });
+  }
+
+  return null;
+}

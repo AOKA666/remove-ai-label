@@ -12,13 +12,37 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
-/** Every string the site's code uses, in the primary language. */
+/** Every string the site's own code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  menuLabel: "Menu",
+  chooseFile: "Choose a photo or video",
+  dropHint: "or drop it here — JPEG, PNG, WebP or MP4",
+  readyLabel: "Strip labels & metadata",
+  notReadyLabel: "Choose a file to strip",
+  workingScan: "Reading the file for embedded labels…",
+  workingClean: "Writing a clean copy in your browser…",
+  workingNote: "Your file never leaves this tab.",
+  trySample: "Try the sample photo",
+  sampleCaption: "Sample: a PNG carrying EXIF, XMP and a Software tag",
+  removedTitle: "Labels found and removed",
+  noMeta: "No hidden labels found in this file. The clean copy is byte-identical — nothing was embedded.",
+  reportNote: "Every label above was present in your file; the clean copy below has none of them.",
+  cleanTitle: "Clean file",
+  download: "Download clean file",
+  startOver: "Strip another file",
+  errorUnsupported: "This file type is not supported. Try a JPEG, PNG or WebP photo, or an MP4 video.",
+  errorTooLarge: "This file is larger than 200 MB. Try a smaller file.",
+  errorDecode: "This browser could not read that file. It may be damaged — try another file.",
+  errorVideo: "This video's metadata sits where it cannot be removed without corrupting playback. Re-export the video without metadata instead.",
+  reportDimensions: "Dimensions",
+  reportSource: "Source file",
+  reportResult: "Clean copy",
+  sampleLabel: "Sample",
+  freeLeft: "{n} of 3 free files left today",
+  freeLimitTitle: "Daily free limit reached",
+  freeLimitBody: "You have used all 3 free files for today. Paid plans lift the daily limit and remove it entirely.",
+  freeLimitAction: "See plans",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
