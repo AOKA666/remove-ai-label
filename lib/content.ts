@@ -158,11 +158,27 @@ function stripEvidenceMarkers(value: string): string {
 function sanitizeProse(value: string): string {
   const normalized = stripEvidenceMarkers(String(value ?? "")).replace(VISITOR_HEADING_PREFIX, "").replace(/\bthis shard\b/gi, "this page").trim();
   if (!normalized) return "";
-  return (normalized.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
-    .map((sentence) => sentence.trim())
+  // Preserve authored paragraph breaks: pages may author `\n\n` blocks and
+  // bullet/numbered list lines, which render as paragraphs and lists.
+  return normalized
+    .split(/\n{2,}/)
+    .map((block) => {
+      const lines = block.split("\n").map((line) => line.trim()).filter(Boolean);
+      if (lines.length > 0 && lines.every((line) => /^[-•*]\s+\S/.test(line))) {
+        return lines.map((line) => line.replace(/^[-•*]\s+/, "- ")).join("\n");
+      }
+      if (lines.length > 0 && lines.every((line) => /^\d+[.)]\s+\S/.test(line))) {
+        return lines.join("\n");
+      }
+      return (block.match(/[\s\S]*?(?:[.!?。！？]+(?=\s|$)|$)/g) ?? [])
+        .map((sentence) => sentence.trim())
+        .filter(Boolean)
+        .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
+        .join(" ")
+        .trim();
+    })
     .filter(Boolean)
-    .filter((sentence) => !VISITOR_PIPELINE_SENTENCE.test(sentence))
-    .join(" ")
+    .join("\n\n")
     .trim();
 }
 

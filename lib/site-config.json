@@ -209,12 +209,27 @@
       "copyContractRef": "copy:33779cb2df847950c3d5ef84f97e4058cab83157d8f5070df9303f3a0c10fd63",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "role": "guide",
+      "title": "What Is C2PA Metadata? How AI Labels Work & How to Remove Them",
+      "description": "Learn what C2PA metadata and Content Credentials are, how Adobe Firefly and other generators embed AI labels, and how to check and strip them from your files.",
+      "index": true,
+      "navLabel": "How It Works",
+      "lastModified": "2026-12-30",
+      "canonical": "/how-it-works/"
     }
   ],
   "nav": [
     {
       "label": "Remove AI Label",
       "href": "/"
+    },
+    {
+      "label": "How It Works",
+      "href": "/how-it-works/"
     },
     {
       "label": "Pricing",
@@ -867,6 +882,10 @@
         {
           "label": "Remove AI Label",
           "href": "/"
+        },
+        {
+          "label": "How It Works",
+          "href": "/how-it-works/"
         },
         {
           "label": "Pricing",

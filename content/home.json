@@ -23,7 +23,7 @@
       "items": [
         {
           "title": "C2PA and content credentials",
-          "body": "The Coalition for Content Provenance stores an AI declaration in c2pa metadata, wrapped in JUMBF boxes. Generators from Adobe, OpenAI and others write these content credentials, and this tool takes the whole block out."
+          "body": "The Coalition for Content Provenance stores an AI declaration in c2pa metadata, wrapped in JUMBF boxes. Generators from Adobe, OpenAI and others write these content credentials, and this tool takes the whole block out. The [C2PA metadata guide](/how-it-works/) walks through the format step by step."
         },
         {
           "title": "XMP and IPTC tags",
