@@ -308,6 +308,8 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
       if (!which) return;
       if (!isSample && readFreeCount() >= FREE_PER_DAY) {
         setFreeUsed(readFreeCount());
+        setState("error");
+        setError("errorFreeLimit");
         return;
       }
       setState("working");
@@ -436,7 +438,11 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
         </div>
       }
       result={
-        state === "result" && resultUrl ? (
+        state === "error" && error && error in t ? (
+          <div className="ral-error" data-tool-output="" role="alert">
+            <p className="ral-error-body">{t[error as keyof typeof t]}</p>
+          </div>
+        ) : state === "result" && resultUrl ? (
           <div className="ral-result" data-tool-output="" data-shipsite-sample={sample ? "" : undefined}>
             <h3 className="ral-result-title">
               {t.removedTitle} <span className="ral-total">{total.toLocaleString()} bytes</span>
@@ -478,8 +484,16 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
           data-jtbd-action="strip-metadata"
           aria-disabled={limitHit || state === "working" ? "true" : undefined}
           onClick={() => {
-            if (limitHit || state === "working" || !name) {
-              if (!name) inputRef.current?.focus();
+            if (state === "working") return;
+            if (limitHit) {
+              setState("error");
+              setError("errorFreeLimit");
+              return;
+            }
+            if (!name) {
+              setState("error");
+              setError("errorChooseFirst");
+              inputRef.current?.focus();
               return;
             }
             const f = inputRef.current?.files?.[0];

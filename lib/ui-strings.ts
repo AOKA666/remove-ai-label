@@ -43,6 +43,8 @@ const primary = {
   freeLimitTitle: "Daily free limit reached",
   freeLimitBody: "You have used all 3 free files for today. Paid plans lift the daily limit and remove it entirely.",
   freeLimitAction: "See plans",
+  errorChooseFirst: "Choose a photo or video first — press Choose a photo or video (or drop a file in), then press the button again.",
+  errorFreeLimit: "Today's 3 free files are used up. See plans to lift the limit.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
