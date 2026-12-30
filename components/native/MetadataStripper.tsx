@@ -475,6 +475,7 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
     >
       <div className="ral-controls">
         <PrimaryAction
+          data-jtbd-action="strip-metadata"
           aria-disabled={limitHit || state === "working" ? "true" : undefined}
           onClick={() => {
             if (limitHit || state === "working" || !name) {

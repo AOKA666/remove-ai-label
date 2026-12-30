@@ -26,6 +26,20 @@ export function HomePage({ content, config }: NativeRouteProps) {
 
         {content.sections.map((s) => (
           <Section key={s.id} id={`tool-${s.id}`} title={s.title} lead={s.body ? <>{inline(s.body)}</> : undefined}>
+            {s.id === "tool-support" ? (
+              <table>
+                <caption className="ss-vh">Metadata fields this tool removes, by source</caption>
+                <thead>
+                  <tr><th scope="col">Field</th><th scope="col">Written by</th><th scope="col">Status</th></tr>
+                </thead>
+                <tbody>
+                  <tr><th scope="row">C2PA content credentials (JUMBF)</th><td>Adobe, OpenAI and other generators</td><td>Removed</td></tr>
+                  <tr><th scope="row">XMP and IPTC AI tags</th><td>Editing apps and cameras</td><td>Removed</td></tr>
+                  <tr><th scope="row">EXIF camera, time and location</th><td>The capturing device</td><td>Removed</td></tr>
+                  <tr><th scope="row">Video provenance block</th><td>AI video tools</td><td>Removed</td></tr>
+                </tbody>
+              </table>
+            ) : null}
             {s.items && s.items.length > 0 ? (
               <Points
                 items={s.items.map((it, i) => ({
@@ -50,7 +64,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
 
         <Closing
           id="closing"
-          title="Clean a file now"
+          title="Strip the labels from your file"
           line={undefined}
           action={<a className="ss-primary" href={closingHref}>{primary?.label ?? "Clean a file now"}</a>}
         />
