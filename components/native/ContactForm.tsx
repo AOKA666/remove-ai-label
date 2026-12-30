@@ -13,19 +13,31 @@ export function ContactForm(): ReactNode {
     const data = new FormData(form);
     setBusy(true);
     setStatus("Sending…");
+    const payload = JSON.stringify({
+      email: String(data.get("email") ?? ""),
+      message: String(data.get("message") ?? ""),
+    });
     try {
-      const res = await fetch("/api/_site/contact", {
+      let res = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          email: String(data.get("email") ?? ""),
-          message: String(data.get("message") ?? ""),
-        }),
+        body: payload,
       });
+      if (res.status === 429) {
+        setStatus("Too many messages sent right now — waiting 8 seconds and trying once more…");
+        await new Promise((r) => setTimeout(r, 8000));
+        res = await fetch("/api/_site/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: payload,
+        });
+      }
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && body.ok) {
         setStatus("Message stored. A reply usually comes within a few days.");
         form.reset();
+      } else if (res.status === 429) {
+        setStatus("Too many messages sent right now. Please wait a minute and try again.");
       } else {
         setStatus(body.error ? `Could not store the message: ${body.error}` : "Could not store the message. Please try again.");
       }
