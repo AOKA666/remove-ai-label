@@ -1,0 +1,15 @@
+{
+  "available": [
+    "/images/entities/price-row.svg",
+    "/images/entities/files-row.svg",
+    "/images/entities/zip-row.svg",
+    "/images/entities/report-row.svg",
+    "/images/entities/camera-row.svg",
+    "/images/entities/expiry-row.svg",
+    "/images/entities/plan-pro-monthly.svg",
+    "/images/entities/plan-pro-yearly.svg",
+    "/images/entities/plan-pass-10.svg",
+    "/images/entities/plan-pass-50.svg"
+  ],
+  "missing": []
+}

@@ -1,0 +1,136 @@
+{
+  "title": "Refunds & Billing — Remove AI Label",
+  "description": "Refund and billing questions for Remove AI Label plans and file passes. Ask through the contact form and the owner replies personally.",
+  "h1": "Refunds and billing",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Ask about a refund",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "See plans and prices",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-refunds-work",
+      "title": "How a refund works",
+      "body": "Remove AI Label is an independent site run by its owner, so every billing question is read and answered by one person. Write through the message form on the [contact page](/contact/) and say what you bought and what went wrong; there is no ticket queue and no phone line."
+    },
+    {
+      "id": "what-you-can-buy",
+      "title": "What you can buy",
+      "body": "Plans are sold in two shapes: a monthly or yearly subscription, and one-time passes that cover a fixed number of files. The table below lists everything that can be charged, so you can check a receipt against it.",
+      "table": {
+        "caption": "Plans and one-time passes",
+        "columns": [
+          "Plan",
+          "Price",
+          "What it covers"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Pro",
+              "$6 a month",
+              "200 files per month, up to 200 files a day"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-monthly",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Pro yearly",
+              "$60 a year",
+              "The same 200 files per month and per day, billed once a year"
+            ],
+            "status": "working",
+            "recordKey": "plan-pro-yearly",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "10-File Pass",
+              "$3.99 once",
+              "10 files, no subscription"
+            ],
+            "status": "working",
+            "recordKey": "plan-pass-10",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "50-File Pass",
+              "$9.99 once",
+              "50 files, no subscription"
+            ],
+            "status": "working",
+            "recordKey": "plan-pass-50",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to put in your message",
+      "body": "A message with these details can be acted on the day it arrives, without a follow-up round of questions.",
+      "items": [
+        {
+          "title": "The purchase",
+          "body": "Which plan or pass, the date you were charged, and the email address shown on your payment receipt."
+        },
+        {
+          "title": "What went wrong",
+          "body": "A charge you did not expect, a double charge, or a pass that did not deliver the files you paid for."
+        },
+        {
+          "title": "If a result looked wrong",
+          "body": "Attach the file you processed and the result you expected, so the owner can re-run the same job and see what you saw."
+        }
+      ]
+    },
+    {
+      "id": "before-you-ask",
+      "title": "Before you ask: what the tool changes",
+      "body": "The tool strips content credentials, JUMBF containers and the XMP and IPTC metadata fields that carry an AI flag out of your image metadata, and it does this in your browser. One thing it cannot change is a label a platform adds after upload: if your photo still shows an Instagram AI label after a clean export, Instagram added it to the copy on its own servers. Re-uploading the clean file is the fix there, and no refund changes it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I cancel a Pro subscription?",
+      "answer": "Send a cancellation request through the contact form before your next billing date. Cancelling stops future charges; the period you already paid for lasts to its end."
+    },
+    {
+      "question": "Do unused files on a one-time pass expire?",
+      "answer": "The 10-File and 50-File Passes are one-time purchases, not subscriptions. The [pricing page](/pricing/) states how long a pass stays usable; if that does not match your situation, write in and the owner will look at your purchase directly."
+    },
+    {
+      "question": "What if a downloaded file still carries a label?",
+      "answer": "Check the file you downloaded, not the version on a social platform. If the downloaded file still shows an AI flag in its image metadata, message the owner with the original input and the result you expected; the job is re-run and a repeat failure is refunded."
+    },
+    {
+      "question": "Can I switch between monthly and yearly Pro?",
+      "answer": "Yes, through the contact form. The switch takes effect at the next renewal so you are never charged twice for the same month."
+    },
+    {
+      "question": "Who handles my payment details?",
+      "answer": "Payments are processed by a payment provider; the site never sees your card details. Refund decisions are made by the site's owner, and the [terms of service](/terms/) state the conditions in full."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refunds and billing",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    }
+  }
+}

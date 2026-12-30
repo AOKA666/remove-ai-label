@@ -1,0 +1,41 @@
+{
+  "title": "Remove AI Label — Contact",
+  "description": "Write to the site's owner: a result that looks wrong, a missing file type, a billing question, or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Use the form on this page. Messages go to the site's owner, and a reply usually comes within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "One subject per message helps us act on it faster.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Name the file type, what you dropped in, and what you expected. A screenshot of the field list helps."
+        },
+        {
+          "title": "A missing feature or file type",
+          "body": "Say what you tried to clean and what happened instead."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the plan or pass you bought and roughly when, so the charge can be found."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed. Files are never stored, so requests concern account email only — see the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "The tool strips metadata from files. It cannot remove a label a platform has already applied to a published post, edit pixels, or advise on the law around AI disclosure."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage"
+  }
+}

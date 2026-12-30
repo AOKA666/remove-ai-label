@@ -1,0 +1,204 @@
+{
+  "title": "Remove AI Label Pricing — Plans & Passes",
+  "description": "Plans for cleaning files with AI metadata: free daily cleanups, a $6/month Pro subscription with batch export, or one-time passes from $3.99. Cancel anytime.",
+  "h1": "Plans & pricing",
+  "heroText": "Choose by how often you clean: the free tier covers a few files a day, Pro covers a weekly batch, and the passes cover one project without a subscription.",
+  "ctas": [
+    {
+      "label": "Start cleaning free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "opening",
+      "title": "Three ways to pay for volume",
+      "body": "Every plan runs the same tool in your browser. What you buy is volume and batch capability, never a different result."
+    },
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Pick the card that matches your week. Paid files process exactly like free ones, on your own device.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Clean 3 files a day with the full download and a field-level list of what was removed. No account, no card."
+        },
+        {
+          "title": "Pro — $6/month · Recommended",
+          "body": "For creators and sellers who clean a batch every week: 200 files a month, one-pass .ZIP folder export, a removal report per file, and camera-profile EXIF rewrite."
+        },
+        {
+          "title": "Pro yearly — $5/month",
+          "body": "Save 17%. Billed $60 yearly. Everything in Pro, one charge a year instead of twelve."
+        },
+        {
+          "title": "10-File Pass — $3.99",
+          "body": "One-time pass, never expires. Clean 10 files with the per-file removal report. About $0.40 a file."
+        },
+        {
+          "title": "50-File Pass — $9.99",
+          "body": "One-time pass, never expires. Clean 50 files with .ZIP batch export and the removal report. About $0.20 a file."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "",
+      "table": {
+        "caption": "Plan differences",
+        "columns": [
+          "Free",
+          "Pro",
+          "10-File Pass",
+          "50-File Pass"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Price",
+              "$0",
+              "$6/month or $60/year",
+              "$3.99 once"
+            ],
+            "status": "working",
+            "recordKey": "price-row",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Files",
+              "3 a day",
+              "200 a month",
+              "10, one-time"
+            ],
+            "status": "working",
+            "recordKey": "files-row",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              ".ZIP batch export",
+              "—",
+              "Yes",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "zip-row",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Per-file removal report",
+              "Field list",
+              "Yes",
+              "Yes"
+            ],
+            "status": "working",
+            "recordKey": "report-row",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Camera-profile rewrite",
+              "—",
+              "Yes",
+              "—"
+            ],
+            "status": "working",
+            "recordKey": "camera-row",
+            "observedAt": "2026-12-30"
+          },
+          {
+            "cells": [
+              "Expiry",
+              "Resets daily",
+              "While subscribed",
+              "Never expires"
+            ],
+            "status": "working",
+            "recordKey": "expiry-row",
+            "observedAt": "2026-12-30"
+          }
+        ],
+        "lastCheckedAt": "2026-12-30"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Checkout runs on a hosted payment page. Card, Apple Pay and Google Pay are accepted."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do refunds work?",
+      "answer": "Refunds are handled under the site's [refund policy](/refund/), which states when a pass or a subscription payment can be returned and how to request one."
+    },
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, anytime from your account. The plan stays active until the end of the period you paid for, and the free tier is still there afterwards."
+    },
+    {
+      "question": "What happens to unused pass files?",
+      "answer": "Nothing — passes never expire and carry no renewal. The count sits in your account until you have used the last file."
+    },
+    {
+      "question": "Which payment methods can I use?",
+      "answer": "The hosted checkout takes major cards, Apple Pay and Google Pay. Payment details are held by the payment provider, never by this site."
+    },
+    {
+      "question": "Do I need an account for the free tier?",
+      "answer": "No. The free daily cleanups run without one; signing in is only needed to buy a plan or a pass."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#plans",
+        "name": "Remove AI Label",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Any",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "6.00",
+            "priceCurrency": "USD",
+            "description": "200 files a month, billed monthly"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "60.00",
+            "priceCurrency": "USD",
+            "description": "200 files a month, billed yearly"
+          },
+          {
+            "@type": "Offer",
+            "name": "10-File Pass",
+            "price": "3.99",
+            "priceCurrency": "USD",
+            "description": "One-time pass, 10 files"
+          },
+          {
+            "@type": "Offer",
+            "name": "50-File Pass",
+            "price": "9.99",
+            "priceCurrency": "USD",
+            "description": "One-time pass, 50 files with .ZIP export"
+          }
+        ]
+      }
+    ]
+  }
+}
