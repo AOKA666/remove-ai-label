@@ -44,7 +44,7 @@
         },
         {
           "title": "50-File Pass — $9.99",
-          "body": "One-time pass, never expires. Clean 50 files with .ZIP batch export and the removal report. About $0.20 a file."
+          "body": "Clean 50 files with .ZIP batch export and the removal report. A 50-photo shoot fits one pass, at about $0.20 a file."
         }
       ]
     },
@@ -127,8 +127,7 @@
             "recordKey": "expiry-row",
             "observedAt": "2026-12-30"
           }
-        ],
-        "lastCheckedAt": "2026-12-30"
+        ]
       }
     },
     {

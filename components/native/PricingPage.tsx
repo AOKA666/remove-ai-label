@@ -41,18 +41,17 @@ export function PricingPage({
                   >
                     <h3>{it.title}</h3>
                     <p className="plan-body">{it.body}</p>
-                    {tier ? (
-                      <span className="plan-closed">
-                        Sales are paused — start free today
-                      </span>
-                    ) : (
+                    {!tier ? (
                       <a className="ss-secondary plan-cta" href="/">
                         Start free
                       </a>
-                    )}
+                    ) : null}
                   </div>
                 );
               })}
+              <p className="plan-closed">
+                Sales are paused — start free today
+              </p>
             </div>
           </div>
         </div>
