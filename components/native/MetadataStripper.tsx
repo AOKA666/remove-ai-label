@@ -398,7 +398,7 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
     <ToolFrame
       id="tool"
       label={t.readyLabel}
-      state={state}
+      state={state === "result" ? "success" : state}
       error={error ?? undefined}
       input={
         <div

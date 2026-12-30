@@ -13,8 +13,8 @@ export function ContactForm(): ReactNode {
     const data = new FormData(form);
     setBusy(true);
     setStatus("Sending…");
-    try {
-      const res = await fetch("/api/_site/contact", {
+    const post = () =>
+      fetch("/api/_site/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -22,6 +22,13 @@ export function ContactForm(): ReactNode {
           message: String(data.get("message") ?? ""),
         }),
       });
+    try {
+      let res = await post();
+      if (res.status === 429) {
+        setStatus("Sending… (retrying)");
+        await new Promise((r) => setTimeout(r, 2500));
+        res = await post();
+      }
       const body = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string };
       if (res.ok && body.ok) {
         setStatus("Message stored. A reply usually comes within a few days.");
