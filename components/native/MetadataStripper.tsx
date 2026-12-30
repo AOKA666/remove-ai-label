@@ -280,6 +280,7 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
   const [freeUsed, setFreeUsed] = useState(0);
   const [sample, setSample] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const fileRef = useRef<File | null>(null);
   const lastUrl = useRef<string | null>(null);
 
   const limitHit = freeUsed >= FREE_PER_DAY;
@@ -288,11 +289,13 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
     (file: File | null) => {
       if (!file) return;
       if (file.size > MAX_BYTES) {
+        fileRef.current = null;
         setState("error");
         setError("errorTooLarge");
         return;
       }
       setName(file.name);
+      fileRef.current = file;
       setSize(file.size);
       setState("idle");
       setError(null);
@@ -496,8 +499,16 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
               inputRef.current?.focus();
               return;
             }
-            const f = inputRef.current?.files?.[0];
-            if (f) void run(f, false);
+            const f = fileRef.current ?? inputRef.current?.files?.[0] ?? null;
+            if (f) {
+              void run(f, false);
+            } else {
+              // A file was accepted but the ref lost it (e.g. a programmatic
+              // upload the input never saw): still reach a terminal state.
+              setState("error");
+              setError("errorChooseFirst");
+              inputRef.current?.focus();
+            }
           }}
           hint={!name && !limitHit ? t.notReadyLabel : undefined}
           className={state === "working" ? "ral-working" : undefined}
