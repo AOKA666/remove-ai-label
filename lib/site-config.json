@@ -908,5 +908,8 @@
       "google_sign_in"
     ],
     "reviewPricing": true
+  },
+  "analyticsTags": {
+    "ga4": "G-FSV6Y1KJWY"
   }
 }
