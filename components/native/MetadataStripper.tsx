@@ -392,6 +392,7 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
   const total = tags.reduce((n, x) => n + x.bytes, 0);
 
   return (
+    <div data-capability="strip-metadata" data-operation="file-transform">
     <ToolFrame
       id="tool"
       label={t.readyLabel}
@@ -502,5 +503,6 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
         ) : null}
       </div>
     </ToolFrame>
+    </div>
   );
 }
