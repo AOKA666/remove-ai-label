@@ -18,8 +18,8 @@
   "sections": [
     {
       "id": "opening",
-      "title": "Three ways to pay for volume",
-      "body": "Every plan runs the same tool in your browser. What you buy is volume and batch capability, never a different result."
+      "title": "What a paid plan buys — the same clean, more files",
+      "body": "Every plan runs the exact same cleanup you can verify right now: press \"Try a sample\" on the home page and the tool shows a real file's fields being found and removed. What you pay for is volume and batch capability — 200 files a month on Pro, a one-pass .ZIP folder export, and a per-file removal report — never a different result."
     },
     {
       "id": "plans",
@@ -47,6 +47,11 @@
           "body": "Clean 50 files with .ZIP batch export and the removal report. A 50-photo shoot fits one pass, at about $0.20 a file."
         }
       ]
+    },
+    {
+      "id": "example",
+      "title": "See it on a real file",
+      "body": "The sample button on the home page runs the same pipeline a paid plan uses, on a file shipped with this site: it lists the C2PA, XMP and EXIF fields it found and removed, then hands over the cleaned download — so you can check the paid result before paying for volume. Cleaned a file and it worked as described? [Tell us how it went](/contact/) — we read every note. No customer quotes appear here until real ones exist."
     },
     {
       "id": "compare",

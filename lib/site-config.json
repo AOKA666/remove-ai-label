@@ -901,6 +901,7 @@
     }
   ],
   "footerNote": "Remove AI Label is an independent site run by its owner, with no affiliation to any AI generator or social platform. Metadata removal does not remove in-pixel watermarks or platform labels, and is not a way to mislabel AI content.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -909,7 +910,6 @@
     ],
     "reviewPricing": true
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-FSV6Y1KJWY"
   },

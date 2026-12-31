@@ -516,6 +516,11 @@ export default function MetadataStripper({ strings: t }: { strings: UiStrings })
             {t.download}
           </a>
         ) : null}
+        {state === "result" && resultUrl && !sample ? (
+          <p className="ral-feedback">
+            Worked as expected? <a href="/contact/">Tell us</a>
+          </p>
+        ) : null}
       </div>
     </ToolFrame>
     </div>
