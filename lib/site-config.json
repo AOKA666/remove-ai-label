@@ -209,6 +209,32 @@
       "copyContractRef": "copy:33779cb2df847950c3d5ef84f97e4058cab83157d8f5070df9303f3a0c10fd63",
       "verdict": "not_applicable",
       "lastModified": "2026-12-29"
+    },
+    {
+      "path": "/how-it-works/",
+      "contentKey": "how-it-works",
+      "title": "How It Works — Remove AI Label",
+      "description": "How Remove AI Label strips AI provenance metadata: C2PA metadata, EXIF, XMP, IPTC and embedded comments, cleaned in your browser without any upload. Free to try.",
+      "index": true,
+      "canonical": "/how-it-works/",
+      "navLabel": "How it works",
+      "role": "guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/how-it-works/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-29"
     }
   ],
   "nav": [
