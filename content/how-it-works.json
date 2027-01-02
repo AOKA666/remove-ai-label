@@ -1,0 +1,190 @@
+{
+  "title": "How It Works — Remove AI Label",
+  "description": "How Remove AI Label strips AI provenance metadata: C2PA metadata, EXIF, XMP, IPTC and embedded comments, cleaned in your browser without any upload. Free to try.",
+  "h1": "How it works",
+  "heroText": "This page explains exactly what happens when you drop a photo or video into the tool: which metadata types it reads, what it removes, how the cleaning runs entirely in your browser, and where its abilities honestly end. If you want to go straight to cleaning, the [home page](/) has the tool at the top; plans and passes live on [pricing](/pricing/).",
+  "ctas": [
+    {
+      "label": "Clean a file now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-metadata-is",
+      "title": "What metadata actually is",
+      "body": "Every digital photo and video carries invisible baggage alongside its pixels. Metadata is machine-readable text stored inside the file itself: camera settings, timestamps, editing software names, location coordinates, and increasingly, declarations about whether artificial intelligence was involved in making the image. Social platforms read this baggage to decide whether to show a label like Made with AI next to your post. Remove the baggage and the platform has nothing in the file to read. That is the entire idea behind this tool, and the [home page tool](/) performs it in one drop."
+    },
+    {
+      "id": "metadata-types",
+      "title": "The metadata types inside your files",
+      "body": "A single JPEG can carry five different families of embedded data. Each one gets its own treatment, and the removal report lists exactly what was found in your file.",
+      "items": [
+        {
+          "title": "C2PA content credentials and JUMBF",
+          "body": "The Coalition for Content Provenance and Authenticity defined a standard for stating where a media file came from. Generators and editors from Adobe, OpenAI and others embed c2pa metadata wrapped in JUMBF boxes: signed blocks naming the tool that made or edited the image, when it happened, and whether generative AI played a part. Platforms increasingly trust these content credentials, so this tool removes the whole C2PA and JUMBF structure rather than nibbling at individual fields. When a file carries c2pa metadata, the report shows the manifest's presence and its removal."
+        },
+        {
+          "title": "EXIF camera data",
+          "body": "EXIF records the shooting details: device model, exposure, focal length, a timestamp, and often GPS coordinates. Phone makers have begun adding AI processing flags here too, so a portrait shot on a modern phone may declare computational photography. Stripping EXIF also protects your privacy, since GPS EXIF can reveal where a photo was taken — worth remembering before posting travel pictures or delivering files to a client."
+        },
+        {
+          "title": "XMP tags",
+          "body": "XMP is Adobe's flexible labeling format, stored as XML inside the file. Editing applications write export history, copyright fields, and AI-related markers into xmp metadata. Because XMP is a catch-all container, the tool removes it wholesale instead of trusting each application to follow the same conventions."
+        },
+        {
+          "title": "IPTC fields",
+          "body": "IPTC is the news and stock photography standard: caption, credit line, copyright notice, keywords and usage terms. Newsroom software and stock platforms read IPTC fields to attribute images. When an AI generator or an editing pipeline writes an AI declaration into IPTC digital source type, that field is removed along with the rest of the IPTC block."
+        },
+        {
+          "title": "Embedded comments",
+          "body": "File formats allow free-text comment segments. Some tools hide AI provenance notes, generator prompts or editing history in these comments because they are easy to write and rarely inspected. The cleaner strips comment segments so nothing readable remains for a curious recipient or a scanning script to find."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Real files this handles every day",
+      "body": "The same cleaning pass works across very different kinds of files, because the metadata families above appear in all of them. Here are the situations the guide's examples come from.",
+      "items": [
+        {
+          "title": "Phone photos from any maker",
+          "body": "An iPhone shot in Photographic Styles, a Pixel processed by its AI pipeline, or a Samsung image from a Studio-style edit: each carries EXIF plus maker-specific tags, and phones with content credentials support embed c2pa metadata recording the capture. The tool reads all of them, removes the declarations, and returns a clean copy whose pixels are untouched."
+        },
+        {
+          "title": "Stock images and licensed assets",
+          "body": "Files licensed from stock platforms often arrive stuffed with XMP usage terms, IPTC credit lines and sometimes provenance manifests stating whether the asset is illustrative AI. If you re-use such an image in a client deck, the leftover fields travel with it. Cleaning before delivery hands over a file carrying only your own choices."
+        },
+        {
+          "title": "Drone footage and aerial stills",
+          "body": "Drone material is the most GPS-heavy content most creators handle: EXIF and quick-track fields note the aircraft model, serial number, flight path and home point coordinates. Video containers carry their own metadata boxes alongside any AI enhancement declarations. Stripping them removes location history before a client or a public post sees the clip, and removes any machine-readable note about AI-assisted stabilization or enhancement."
+        },
+        {
+          "title": "Client deliverables",
+          "body": "Designers and editors routinely hand over exported JPEGs, PNGs and MP4s. Export settings silently embed c2pa metadata when content credentials are switched on, plus editing-software XMP that reveals which applications touched the file. A delivery cleaned with the tool carries no such history, and the free daily quota on the [home page](/) covers a small delivery without an account."
+        }
+      ]
+    },
+    {
+      "id": "how-cleaning-works",
+      "title": "How the cleaning pass works",
+      "body": "The tool reads your file as bytes, parses the container structure, identifies every metadata segment it knows, rewrites the file without those segments, and offers the result as a download. Nothing is transmitted: the entire pipeline executes in your browser tab using standard web APIs, so the file never leaves your device. The report between reading and download lists each field family actually found — c2pa metadata, EXIF, XMP, IPTC or comments — so you can verify the cleanup instead of trusting it."
+    },
+    {
+      "id": "steps",
+      "title": "Using it, step by step, in your browser",
+      "body": "No install, no account, no upload. The whole flow is four actions on the [home page](/).",
+      "steps": [
+        {
+          "title": "Open the tool",
+          "body": "Go to the [home page](/). The drop zone sits at the top; nothing needs signing in. The first three files each day are free."
+        },
+        {
+          "title": "Choose or drop your file",
+          "body": "Press the file picker and select a JPEG, PNG, WebP photo or an MP4 clip, or drag the file onto the drop zone. The file opens locally; no upload starts."
+        },
+        {
+          "title": "Run the cleanup",
+          "body": "Press the strip button. The tool scans the container, and the progress line names the step in plain words while your file stays in the tab."
+        },
+        {
+          "title": "Read the report",
+          "body": "Each metadata family found appears as a struck-through line: content credentials, camera EXIF, XMP tags, IPTC fields, comment segments. If nothing was embedded, the tool says so honestly rather than inventing findings."
+        },
+        {
+          "title": "Download the clean copy",
+          "body": "Save the cleaned file to your device. Its pixels are byte-for-byte the same image; only the metadata has been rewritten. Clean another file, and if you regularly process batches, the [pricing page](/pricing/) lists paid options."
+        }
+      ]
+    },
+    {
+      "id": "honest-limits",
+      "title": "What this cannot do",
+      "body": "A file tool can only change the file. Saying so plainly matters more than overselling, so here is the honest boundary.",
+      "items": [
+        {
+          "title": "Labels already applied by platforms",
+          "body": "If a platform tagged a post before you cleaned the file, that judgment lives on the platform's servers. Deleting and re-uploading a cleaned file does not edit the old post; publish the cleaned file as a fresh post instead."
+        },
+        {
+          "title": "Watermarks inside the pixels",
+          "body": "Some generators embed invisible pixel-level watermarks, and such marks survive any metadata removal. A file carrying one still tests as AI-generated after cleaning. This tool removes declared provenance, not forensic traces."
+        },
+        {
+          "title": "Video containers with unusual layouts",
+          "body": "Occasionally a video stores its metadata where removing it would corrupt playback. The tool detects that case and tells you to re-export without metadata rather than damaging your file."
+        },
+        {
+          "title": "Not a way to mislabel AI work",
+          "body": "Stripping provenance from content you made honestly, or cleaning client deliverables of tool history, is a legitimate use. Passing AI-generated work off as human-made where disclosure is required is not something this site encourages; the footer states this boundary too."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Your file stays yours",
+      "body": "Because cleaning runs in the browser, no copy of your photo or clip reaches any server. There is no queue, no storage, no retention. The site itself sets no advertising or analytics cookies beyond aggregate measurement; the [cookie notice](/cookies/) lists what is present, and the [privacy policy](/privacy/) covers the data practices in full."
+    },
+    {
+      "id": "when-to-pay",
+      "title": "When the paid plans make sense",
+      "body": "The free tier gives three files a day with the full download and the same field-level report. If you clean a weekly batch of drone clips or a stock library of fifty images, the Pro plan on [pricing](/pricing/) adds two hundred files a month, one-pass ZIP export and a per-file removal report; one-time passes cover a single project without a subscription. The cleaning result is identical across every plan."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does cleaning change how my photo or video looks?",
+      "answer": "No. Only the metadata segments are rewritten; the pixels are untouched, so the cleaned file is visually identical and stays at its original quality."
+    },
+    {
+      "question": "What is c2pa metadata in plain words?",
+      "answer": "It is a signed provenance block, stored in JUMBF containers, that records which tools made or edited a file and whether generative AI was involved. When a file carries c2pa metadata, platforms can read those content credentials directly, which is why the tool removes the whole manifest rather than leaving fragments behind."
+    },
+    {
+      "question": "Will removing c2pa metadata break my file?",
+      "answer": "No. The removal rewrites the container cleanly and verifies the result before offering the download. Removing c2pa metadata leaves the image data and playback intact; if a rare video stores metadata where removal would corrupt it, the tool warns you instead of producing a broken file."
+    },
+    {
+      "question": "Do all AI tools write c2pa metadata?",
+      "answer": "No. Major generators and editors increasingly embed content credentials, but some write only XMP or EXIF flags, and a few embed nothing machine-readable at all. The report tells you which families were actually found in your file."
+    },
+    {
+      "question": "Is my file uploaded anywhere?",
+      "answer": "Never. The entire cleaning pass runs in your browser tab using local web APIs; no server receives your file, and nothing is stored."
+    },
+    {
+      "question": "Which file types are supported?",
+      "answer": "JPEG, PNG and WebP images plus MP4 video, up to the size limit shown in the tool. Other formats are declined with a clear message suggesting a supported alternative."
+    },
+    {
+      "question": "How many files can I clean for free?",
+      "answer": "Three files per day, each with the full download and the removal report. When you need more, the [pricing page](/pricing/) lists the Pro subscription and one-time passes."
+    },
+    {
+      "question": "Where do I run the tool?",
+      "answer": "On the [home page](/) — the drop zone is at the top, no account needed."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "How it works",
+        "description": "How Remove AI Label strips AI provenance metadata: C2PA metadata, EXIF, XMP, IPTC and embedded comments, cleaned in your browser without any upload.",
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "Remove AI Label",
+          "applicationCategory": "UtilitiesApplication",
+          "operatingSystem": "Any"
+        }
+      }
+    ]
+  }
+}
